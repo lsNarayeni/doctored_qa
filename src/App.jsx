@@ -243,9 +243,14 @@ function App() {
                 <p>{product.description}</p>
 
                 {product.status === 'available' ? (
-                  <a className="product-link" href="#contact">
-                    Explore resume kits <span>→</span>
-                  </a>
+                  <a
+  className="product-link"
+  href="https://topmate.io/lakshmi_narayeni/2451221"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Explore resume kits <span>→</span>
+</a>
                 ) : (
                   <span className="coming-soon">Launching soon</span>
                 )}
