@@ -1,4 +1,5 @@
 
+import { useEffect, useState } from 'react'
 import './App.css'
 
 const products = [
@@ -13,18 +14,41 @@ const products = [
   },
   {
     number: '02',
-    title: 'SQL Preparation Store',
+    title: 'SQL Practice Playground',
     description:
-      'Build the SQL knowledge needed to progress towards SDET and Test Architect roles.',
-    tag: 'Kits coming soon',
+      'Practise SQL through real-world challenges, interactive exercises and interview scenarios.',
+    tag: 'Launching soon',
     icon: '02',
+    status: 'soon',
+  },
+  {
+    number: '03',
+    title: 'API Testing Playground',
+    description:
+      'Learn API testing through guided exercises and practical hands-on scenarios.',
+    tag: 'Launching soon',
+    icon: '03',
     status: 'soon',
   },
 ]
 
 function App() {
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('doctor-qa-theme') || 'light'
+  })
+
+  useEffect(() => {
+    localStorage.setItem('doctor-qa-theme', theme)
+  }, [theme])
+
+  const toggleTheme = () => {
+    setTheme((currentTheme) =>
+      currentTheme === 'light' ? 'dark' : 'light'
+    )
+  }
+
   return (
-    <div className="app">
+    <div className="app" data-theme={theme}>
       <header className="navbar">
         <a className="brand" href="#home">
           DOCTORED<span>QA.</span>
@@ -37,12 +61,24 @@ function App() {
           <a href="#youtube">YouTube</a>
         </nav>
 
-        <a className="nav-cta" href="#resources">
-          Explore resources <span>↗</span>
-        </a>
+        <div className="nav-actions">
+          <button
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+          >
+            {theme === 'light' ? '☾' : '☀'}
+          </button>
+
+          <a className="nav-cta" href="#resources">
+            Explore resources <span>↗</span>
+          </a>
+        </div>
       </header>
 
       <main>
+        {/* HERO SECTION */}
         <section className="hero-section" id="home">
           <div className="hero-content">
             <div className="eyebrow">
@@ -67,19 +103,20 @@ function App() {
                 Explore resources <span>→</span>
               </a>
               <a className="secondary-button" href="#about">
-                Discover Doctored QA
+                Discover Doctor QA
               </a>
             </div>
 
             <div className="hero-proof">
               <span>ATS Resume Kits</span>
-              <span>SQL Preparation</span>
-              <span>Technical Learning</span>
+              <span>SQL Practice</span>
+              <span>API Testing</span>
             </div>
           </div>
 
           <div className="hero-visual">
             <div className="visual-glow" />
+
             <div className="visual-card">
               <div className="visual-card-top">
                 <span>CAREER DEVELOPMENT</span>
@@ -116,64 +153,79 @@ function App() {
                 <span>DOCTOR QA.</span>
               </div>
             </div>
-            <div className="floating-label">Designed for working professionals</div>
+
+            <div className="floating-label">
+              Designed for working professionals
+            </div>
           </div>
         </section>
 
-    
-<section className="about-section" id="about">
-  <div className="about-heading">
-    <span className="section-label">ABOUT DOCTOR QA</span>
-    <h2>
-      We believe better QA professionals
-      <br />
-      <span>build better technology.</span>
-    </h2>
-    <p>
-      Doctor QA is a learning and career development initiative focused on
-      helping Quality Assurance professionals strengthen their technical
-      skills, prepare for career opportunities and grow into advanced
-      engineering roles.
-    </p>
-  </div>
+        {/* ABOUT SECTION */}
+        <section className="about-section" id="about">
+          <div className="about-heading">
+            <span className="section-label">ABOUT DOCTOR QA</span>
 
-  <div className="about-grid">
-    <article>
-      <span>01 / LEARN</span>
-      <h3>Build your foundation.</h3>
-      <p>Structured preparation material and practical learning resources.</p>
-    </article>
+            <h2>
+              We believe better QA professionals
+              <br />
+              <span>build better technology.</span>
+            </h2>
 
-    <article>
-      <span>02 / PRACTISE</span>
-      <h3>Learn by doing.</h3>
-      <p>Real-world SQL, automation and API testing exercises.</p>
-    </article>
+            <p>
+              Doctor QA is a learning and career development initiative focused
+              on helping Quality Assurance professionals strengthen their
+              technical skills, prepare for career opportunities and grow into
+              advanced engineering roles.
+            </p>
+          </div>
 
-    <article>
-      <span>03 / PREPARE</span>
-      <h3>Be interview ready.</h3>
-      <p>Career-focused resumes and technical interview preparation.</p>
-    </article>
+          <div className="about-grid">
+            <article>
+              <span>01 / LEARN</span>
+              <h3>Build your foundation.</h3>
+              <p>
+                Structured preparation material and practical learning
+                resources.
+              </p>
+            </article>
 
-    <article>
-      <span>04 / PROGRESS</span>
-      <h3>Move beyond the basics.</h3>
-      <p>Build towards SDET, Senior QA and Test Architect roles.</p>
-    </article>
-  </div>
-</section>
+            <article>
+              <span>02 / PRACTISE</span>
+              <h3>Learn by doing.</h3>
+              <p>
+                Real-world SQL, automation and API testing exercises.
+              </p>
+            </article>
 
+            <article>
+              <span>03 / PREPARE</span>
+              <h3>Be interview ready.</h3>
+              <p>
+                Career-focused resumes and technical interview preparation.
+              </p>
+            </article>
 
+            <article>
+              <span>04 / PROGRESS</span>
+              <h3>Move beyond the basics.</h3>
+              <p>
+                Build towards SDET, Senior QA and Test Architect roles.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        {/* RESOURCES SECTION */}
         <section className="resources-section" id="resources">
           <div className="section-heading">
             <div>
-              <span className="section-label">THE RESOURCE STORE</span>
+              <span className="section-label">EXPLORE OUR RESOURCES</span>
               <h2>Invest in your next move.</h2>
             </div>
+
             <p>
-              Carefully structured resources to help you prepare with
-              confidence.
+              Carefully structured resources and practical learning
+              experiences to help you prepare with confidence.
             </p>
           </div>
 
@@ -195,22 +247,28 @@ function App() {
                     Explore resume kits <span>→</span>
                   </a>
                 ) : (
-                  <span className="coming-soon">Coming soon</span>
+                  <span className="coming-soon">Launching soon</span>
                 )}
               </article>
             ))}
           </div>
         </section>
 
+        {/* YOUTUBE SECTION */}
         <section className="youtube-section" id="youtube">
           <div>
             <span className="section-label">LEARN WITH US</span>
-            <h2>Continue learning. <span>One video at a time.</span></h2>
+
+            <h2>
+              Continue learning. <span>One video at a time.</span>
+            </h2>
+
             <p>
               Explore our YouTube tutorials, technical discussions and
               practical learning sessions.
             </p>
           </div>
+
           <a
             className="youtube-button"
             href="#"
@@ -221,25 +279,40 @@ function App() {
           </a>
         </section>
 
+        {/* UPCOMING SECTION */}
         <section className="upcoming-section">
           <span className="section-label">WHAT'S NEXT</span>
+
           <h2>More ways to grow.</h2>
+
           <div className="upcoming-list">
             <span>Selenium with Java</span>
             <span>Selenium with Python</span>
             <span>Playwright with TypeScript</span>
+            <span>Interactive SQL Playground</span>
             <span>API Testing Playground</span>
           </div>
-          <p>We're working on something useful. More resources coming soon.</p>
+
+          <p>
+            We're building practical learning experiences. Stay tuned for
+            upcoming launches.
+          </p>
         </section>
       </main>
 
+      {/* FOOTER */}
       <footer id="contact">
         <a className="brand" href="#home">
           DOCTORED<span>QA.</span>
         </a>
-        <p>Practical learning for the future of Quality Engineering.</p>
-        <span>© {new Date().getFullYear()} Doctor QA. All rights reserved.</span>
+
+        <p>
+          Practical learning for the future of Quality Engineering.
+        </p>
+
+        <span>
+          © {new Date().getFullYear()} Doctor QA. All rights reserved.
+        </span>
       </footer>
     </div>
   )

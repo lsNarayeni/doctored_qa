@@ -665,3 +665,268 @@ footer > span {
     border-bottom: none;
   }
 }
+
+/* =====================================
+   DOCTOR QA — THEME SYSTEM
+===================================== */
+
+/* Smooth theme transitions */
+.app,
+.app * {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.app {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #17243b;
+}
+
+/* Navigation actions */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dfe5ef;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #17243b;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: #f0f4fb;
+  border-color: #3978ef;
+}
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+.app[data-theme="dark"] {
+  background: #101827;
+  color: #e7edf7;
+}
+
+/* Navigation */
+.app[data-theme="dark"] .navbar {
+  background: #101827;
+  border-color: #28364b;
+}
+
+.app[data-theme="dark"] .brand {
+  color: #f1f5fb;
+}
+
+.app[data-theme="dark"] .navbar nav a {
+  color: #aab7ca;
+}
+
+.app[data-theme="dark"] .navbar nav a:hover {
+  color: #7da9ff;
+}
+
+.app[data-theme="dark"] .theme-toggle {
+  background: #25344a;
+  color: #facc65;
+  border-color: #3a4b63;
+}
+
+.app[data-theme="dark"] .theme-toggle:hover {
+  background: #34465f;
+}
+
+.app[data-theme="dark"] .nav-cta {
+  background: #3978ef;
+  color: #ffffff;
+}
+
+/* Hero */
+.app[data-theme="dark"] .hero-content h1 {
+  color: #f1f5fb;
+}
+
+.app[data-theme="dark"] .hero-description {
+  color: #aab7ca;
+}
+
+.app[data-theme="dark"] .secondary-button {
+  color: #dce6f5;
+  border-color: #3a4b63;
+}
+
+.app[data-theme="dark"] .secondary-button:hover {
+  background: #25344a;
+}
+
+.app[data-theme="dark"] .hero-proof {
+  color: #aab7ca;
+}
+
+.app[data-theme="dark"] .visual-glow {
+  background: #1c3764;
+  opacity: 0.45;
+}
+
+.app[data-theme="dark"] .visual-card {
+  background: #1b293d;
+  border-color: #34445b;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+}
+
+.app[data-theme="dark"] .visual-heading h3 {
+  color: #f1f5fb;
+}
+
+.app[data-theme="dark"] .visual-heading p {
+  color: #aab7ca;
+}
+
+.app[data-theme="dark"] .visual-icon {
+  background: #263d62;
+  color: #8bb4ff;
+}
+
+.app[data-theme="dark"] .skill-row {
+  color: #c4cfde;
+  border-color: #34445b;
+}
+
+.app[data-theme="dark"] .visual-footer {
+  color: #aab7ca;
+  border-color: #34445b;
+}
+
+/* About section */
+.app[data-theme="dark"] .about-section {
+  background: #101827;
+}
+
+.app[data-theme="dark"] .about-heading h2,
+.app[data-theme="dark"] .about-grid h3 {
+  color: #f1f5fb;
+}
+
+.app[data-theme="dark"] .about-heading > p,
+.app[data-theme="dark"] .about-grid p {
+  color: #aab7ca;
+}
+
+.app[data-theme="dark"] .about-grid {
+  border-color: #34445b;
+}
+
+.app[data-theme="dark"] .about-grid article {
+  border-color: #34445b;
+}
+
+.app[data-theme="dark"] .about-grid article > span {
+  color: #8bb4ff;
+}
+
+/* Resources */
+.app[data-theme="dark"] .resources-section {
+  background: #101827;
+}
+
+.app[data-theme="dark"] .section-heading h2,
+.app[data-theme="dark"] .upcoming-section h2 {
+  color: #f1f5fb;
+}
+
+.app[data-theme="dark"] .section-heading > p {
+  color: #aab7ca;
+}
+
+.app[data-theme="dark"] .product-card {
+  background: #1b293d;
+  border-color: #34445b;
+}
+
+.app[data-theme="dark"] .product-card:hover {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.app[data-theme="dark"] .product-symbol {
+  color: #344b70;
+}
+
+.app[data-theme="dark"] .product-card h3 {
+  color: #f1f5fb;
+}
+
+.app[data-theme="dark"] .product-card > p {
+  color: #aab7ca;
+}
+
+.app[data-theme="dark"] .product-tag {
+  background: #193d3a;
+  color: #6ee7c3;
+}
+
+.app[data-theme="dark"] .coming-soon {
+  color: #aab7ca;
+}
+
+/* YouTube section */
+.app[data-theme="dark"] .youtube-section {
+  background: #1c3150;
+}
+
+/* Upcoming section */
+.app[data-theme="dark"] .upcoming-section {
+  background: #101827;
+}
+
+.app[data-theme="dark"] .upcoming-list span {
+  background: #1b293d;
+  border-color: #34445b;
+  color: #c4cfde;
+}
+
+.app[data-theme="dark"] .upcoming-section > p {
+  color: #aab7ca;
+}
+
+/* Footer */
+.app[data-theme="dark"] footer {
+  background: #0b1220;
+  border-top: 1px solid #28364b;
+}
+
+/* Mobile theme controls */
+@media (max-width: 850px) {
+  .nav-actions {
+    margin-left: auto;
+  }
+
+  .nav-actions .nav-cta {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav-actions {
+    position: absolute;
+    top: 17px;
+    right: 20px;
+  }
+
+  .navbar {
+    position: relative;
+    padding-right: 75px;
+  }
+}
+
