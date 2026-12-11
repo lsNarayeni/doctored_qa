@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react'
+import { initiatePayment } from './services/paymentServices'
 import './App.css'
 
 const products = [
@@ -37,6 +38,10 @@ function App() {
     return localStorage.getItem('doctor-qa-theme') || 'light'
   })
 
+  const [paymentLoading, setPaymentLoading] = useState(false)
+  const [paymentError, setPaymentError] = useState('')
+  const [paymentSuccess, setPaymentSuccess] = useState('')
+
   useEffect(() => {
     localStorage.setItem('doctor-qa-theme', theme)
   }, [theme])
@@ -45,6 +50,28 @@ function App() {
     setTheme((currentTheme) =>
       currentTheme === 'light' ? 'dark' : 'light'
     )
+  }
+
+  const handlePurchase = async () => {
+    try {
+      setPaymentLoading(true)
+      setPaymentError('')
+      setPaymentSuccess('')
+
+      const result = await initiatePayment('atsResumeKit')
+
+      if (result?.success) {
+        setPaymentSuccess(
+          'Payment verified successfully. Thank you for your purchase!'
+        )
+      }
+    } catch (error) {
+      setPaymentError(
+        error.message || 'Unable to process payment. Please try again.'
+      )
+    } finally {
+      setPaymentLoading(false)
+    }
   }
 
   return (
@@ -243,20 +270,34 @@ function App() {
                 <p>{product.description}</p>
 
                 {product.status === 'available' ? (
-                  <a
-  className="product-link"
-  href="https://topmate.io/lakshmi_narayeni/2451221"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  Explore resume kits <span>→</span>
-</a>
+                  <button
+                    type="button"
+                    className="product-link"
+                    onClick={handlePurchase}
+                    disabled={paymentLoading}
+                  >
+                    {paymentLoading
+                      ? 'Processing...'
+                      : 'Explore resume kits →'}
+                  </button>
                 ) : (
                   <span className="coming-soon">Launching soon</span>
                 )}
               </article>
             ))}
           </div>
+
+          {paymentError && (
+            <p className="payment-error" role="alert">
+              {paymentError}
+            </p>
+          )}
+
+          {paymentSuccess && (
+            <p className="payment-success" role="status">
+              {paymentSuccess}
+            </p>
+          )}
         </section>
 
         {/* YOUTUBE SECTION */}
